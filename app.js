@@ -55,6 +55,7 @@ let countyNames = {};
 
 // defaults
 let current = { year: 2024, model: 'ctx', scope: 'US', metric: 'rate', county: null };
+let selectedChart = null; // null = map-only view
 let thresholdIndex = null;
 let thresholdKey = '';
 
@@ -62,7 +63,7 @@ let thresholdKey = '';
 // so we might need to CHANGE here
 const root = 'bayesian_detection/dashboard_data/';
 const files = [
-    'national', 'state', 'county', 'specialty', 'peer', 'agreement',
+    'national', 'state', 'county', 'specialty', 'agreement',
     'histograms', 'thresholds', 'shrinkage', 'model_cutoffs', 'iforest_coverage'
 ];
 
@@ -194,7 +195,7 @@ function chooseState(s) {
 function chooseCounty(id) {
     current.county = id;
     renderDetails();
-    if (typeof renderMortality === 'function') {
+    if (selectedChart === 'mortality') {
         renderMortality();
     }
     d3.selectAll('.geo').classed('selected', d => String(d.id) === id);
@@ -315,8 +316,8 @@ function renderDetails() {
     p.textContent = isCounty
         ? 'County selection highlights the corresponding mortality point. Other charts retain the state scope.'
         : current.scope === 'US'
-            ? 'Select a state on the map or use the geography dropdown.'
-            : 'Select a county for local detail. Gray areas indicate unavailable data or small groups.';
+            ? 'Click on a state'
+            : 'Click or hover for county level details';
     el.append(p);
 }
 
@@ -399,7 +400,7 @@ function renderMap() {
     }
 
     setText('mapTitle', `${scopeName()} · ${countyMode ? 'County' : 'State'} map`);
-    setText('mapNote', `${metrics[current.metric]} · ${current.year}. ${countyMode ? 'County rates and flag counts with fewer than 20 providers are gray.' : 'Select a state to drill down.'} Color scale recalculates with the selection.`);
+    setText('mapNote', `${metrics[current.metric]} · ${current.year}. ${countyMode ? 'County rates and flag counts with fewer than 20 providers are gray.' : ''}`);
     $('back').hidden = current.scope === 'US';
 
     const leg = $('legend');
@@ -436,7 +437,6 @@ function renderMap() {
 // chart helpers:
 
 
-const extraRenderers = [];
 const extraSetup = [];
 
 
@@ -504,7 +504,7 @@ function ylabel(f, label) {
 function renderSpecialty() {
     // setText('specialtyNote', `Top 12 specialties by ${names[current.model]} recorded flag rate; minimum 100 providers.`);
 
-    setText('specialtyNote', `Top 12 specialties with greatest number of recorded flags`);
+    setText('specialtyNote', `Top 12 specialties by recorded flag rate (minimum 100 providers).`);
     // we will only use specialties with at least 100 providers
     const rows = scoped('specialty')
         .filter(d => d.n_providers >= 100 && num(d[current.model + '_rate_pct']) !== null)
@@ -564,7 +564,7 @@ function renderHistogram() {
 
     // setText('histNote', `Binned counts, logarithmic vertical scale. Outside bins: ${integer(rows[0].underflow)} below, ${integer(rows[0].overflow)} above. Dashed line = deployed cutoff.`);
     
-    setText('histNote', "Here we have the anomaly score on the x-axis and the number of providers on the y-axis");
+    setText('histNote', "Anomaly scores on the x-axis and provider counts on a log scale (y - axis)");
 
     const f = frame('histChart');
     const x = d3.scaleLinear().domain([rows[0].bin_lo, rows[rows.length - 1].bin_hi]).range([0, f.w]);
@@ -589,15 +589,15 @@ function renderHistogram() {
     );
 
     const t = cutoff();
-    if (num(t) !== null && t >= x.domain()[0] && t <= x.domain()[1]) {
-        f.g.append('line')
-            .attr('x1', x(t))
-            .attr('x2', x(t))
-            .attr('y2', f.h)
-            .attr('stroke', '#b35b36')
-            .attr('stroke-width', 2)
-            .attr('stroke-dasharray', '5 3');
-    }
+    // if (num(t) !== null && t >= x.domain()[0] && t <= x.domain()[1]) {
+    //     f.g.append('line')
+    //         .attr('x1', x(t))
+    //         .attr('x2', x(t))
+    //         .attr('y2', f.h)
+    //         .attr('stroke', '#b35b36')
+    //         .attr('stroke-width', 2)
+    //         .attr('stroke-dasharray', '5 3');
+    // }
 
     xlabel(f, 'Anomaly score (model-specific)');
     ylabel(f, 'Providers (log scale)');
@@ -690,7 +690,8 @@ function renderThreshold() {
     const key = [current.year, current.scope, current.model].join('/');
     if (thresholdKey !== key) {
         thresholdKey = key;
-        thresholdIndex = d3.scan(rows, (a, b) => Math.abs(a.threshold - cutoff()) - Math.abs(b.threshold - cutoff()));
+        const deployed = num(cutoff());
+        thresholdIndex = deployed === null ? 0 : d3.scan(rows, (a, b) => Math.abs(a.threshold - deployed) - Math.abs(b.threshold - deployed));
     }
     thresholdIndex = Math.max(0, Math.min(rows.length - 1, thresholdIndex ?? 0));
     slider.max = rows.length - 1;
@@ -700,7 +701,7 @@ function renderThreshold() {
     setText('thresholdValue', `${selected.threshold.toFixed(2)} · ${pct(selected.flagged_pct)}`);
     // setText('thresholdNote', `Explore precomputed score cutoffs; deployed cutoff ${cutoff().toFixed(3)}. Other charts retain deployed flags.`);
 
-    setText('thresholdNote', "Threshold of anomaly score");
+    setText('thresholdNote', "Explore how the score cutoff affects the percentage flagged. The map and other charts retain their original flags.");
 
     const f = frame('thresholdChart');
     const x = d3.scaleLinear().domain(d3.extent(rows, d => d.threshold)).range([0, f.w]);
@@ -774,75 +775,6 @@ function renderMortality() {
     ylabel(f, 'Opioid deaths per 100,000');
 }
 
-// how many providers are compared at each levle
-function renderPeer() {
-    const rows = D.peer.filter(d => d.scope === current.scope);
-    const f = frame('peerChart');
-    const levels = ['county', 'state', 'national'];
-    // const cc = ['#147f88', '#83a8c3', '#d9ad67'];
-
-    const cc = ['#2f5f8f', '#7f9bb8', '#c7d4e2'];
-
-    const years = [2022, 2023, 2024];
-
-    const x = d3.scaleBand().domain(years).range([0, f.w]).padding(.3);
-    const y = d3.scaleLinear().domain([0, 100]).range([f.h, 0]);
-
-    axis(f.g, x, 'bottom', 0, f.h, d => d);
-    axis(f.g, y, 'left', 0, 0, d => d + '%');
-
-    years.forEach(yr => {
-        const rr = rows.filter(d => d.year === yr);
-        const total = d3.sum(rr, d => d.n_providers);
-        let base = 0;
-
-        levels.forEach((l, i) => {
-            const n = rr.find(d => d.peer_level === l)?.n_providers || 0;
-            const v = total ? 100 * n / total : 0;
-            const bar = f.g.append('rect')
-                .datum({ l, n, v, yr })
-                .attr('x', x(yr))
-                .attr('y', y(base + v))
-                .attr('width', x.bandwidth())
-                .attr('height', y(base) - y(base + v))
-                .attr('fill', cc[i])
-                .attr('opacity', yr === current.year ? 1 : .65);
-
-            hover(bar, d => `${d.yr} · ${d.l}\n${integer(d.n)} (${pct(d.v)})`);
-
-            if (v > 8) {
-                f.g.append('text')
-                    .attr('x', x(yr) + x.bandwidth() / 2)
-                    .attr('y', y(base + v / 2) + 4)
-                    .attr('text-anchor', 'middle')
-                    .style('fill', i === 0 ? 'white' : '#182d3b')
-                    .attr('font-size', 11)
-                    .text(v.toFixed(1) + '%');
-            }
-            base += v;
-        });
-    });
-
-    levels.forEach((l, i) => {
-        f.g.append('rect')
-            .attr('x', i * 125)
-            .attr('y', f.h + 28)
-            .attr('width', 12)
-            .attr('height', 12)
-            .attr('fill', cc[i]);
-
-        f.g.append('text')
-            .attr('x', i * 125 + 17)
-            .attr('y', f.h + 38)
-            .attr('font-size', 11)
-            .text(l);
-    });
-
-    ylabel(f, 'Share of provider records');
-}
-
-// extraRenderers.push(renderSpecialty, renderHistogram, renderAgreement, renderThreshold, renderMortality, renderPeer);
-extraRenderers.push(renderSpecialty, renderHistogram, renderAgreement, renderThreshold, renderMortality);
 
 extraSetup.push(() => {
     $('thresholdSlider').addEventListener('input', e => {
@@ -854,7 +786,7 @@ extraSetup.push(() => {
 // prioir contributes via bayesian framework ... probs... 
 function renderShrink() {
     const rows = scoped('shrinkage');
-    setText('shrinkNote', 'Context-AWARE Bayes');
+    setText('shrinkNote', 'Context-adjusted Bayes: median prior weight by total claims.');
 
     if (!rows.length) {
         return empty('shrinkChart', 'Bayesian estimates unavailable for 2022');
@@ -901,7 +833,7 @@ function renderChange() {
     ];
 
     // calculates and displays the number of providers whose anomaly flagging status changes when switching between two models
-    setText('changeNote', `${integer(rows[0].n + rows[2].n)} providers change flagging status. WILSON NOTE: we're showing how the number of providers cha nges when swapping between models`);
+    setText('changeNote', `${integer(rows[0].n + rows[2].n)} providers change flagging status. Comparing Empirical Bayes with Context-adjusted Bayes.`);
 
     const f = frame('changeChart', 560, 285, { top: 20, right: 65, bottom: 42, left: 145 });
     const x = d3.scaleLinear().domain([0, d3.max(rows, d => d.n) || 1]).nice().range([0, f.w]);
@@ -934,53 +866,6 @@ function renderChange() {
     xlabel(f, 'Provider count');
 }
 
-// placeholders ... for now:
-function renderExamples() {
-    const rows = [
-        { label: 'Example A', n: 50, y: 20, a: 2, b: 18, lo: 0, hi: 28 },
-        { label: 'Example B', n: 500, y: 200, a: 2, b: 18, lo: 1.2, hi: 26.4 },
-        { label: 'Example C', n: 100, y: 4, a: 2, b: 18, lo: 1, hi: 28 },
-        { label: 'Example D', n: 200, y: 30, a: 6, b: 34, lo: 5, hi: 28.5 }
-    ];
-
-    const f = frame('exampleChart', 560, 285, { top: 15, right: 25, bottom: 48, left: 90 });
-    const x = d3.scaleLinear().domain([0, 50]).range([0, f.w]);
-    const y = d3.scaleBand().domain(rows.map(d => d.label)).range([0, f.h]).padding(.45);
-
-    axis(f.g, x, 'bottom', 0, f.h, d => d + '%');
-    f.g.append('g').attr('class', 'axis').call(d3.axisLeft(y));
-
-    rows.forEach(d => {
-        const yy = y(d.label) + y.bandwidth() / 2;
-        const g = f.g.append('g').datum(d);
-
-        g.append('line')
-            .attr('x1', x(d.lo))
-            .attr('x2', x(d.hi))
-            .attr('y1', yy)
-            .attr('y2', yy)
-            .attr('stroke', '#89bcc5')
-            .attr('stroke-width', 8)
-            .attr('stroke-linecap', 'round');
-
-        g.append('circle')
-            .attr('cx', x(100 * d.a / (d.a + d.b)))
-            .attr('cy', yy)
-            .attr('r', 5)
-            .attr('fill', '#147f88');
-
-        const xx = x(100 * d.y / d.n);
-        g.append('path')
-            .attr('d', `M${xx - 5},${yy - 5}l10,10m-10,0l10,-10`)
-            .attr('stroke', '#b35b36')
-            .attr('stroke-width', 2.5);
-
-        hover(g, () => `${d.label} (synthetic)\n${d.y} / ${d.n} opioid claims\nExpected: ${pct(100 * d.a / (d.a + d.b))}\nObserved: ${pct(100 * d.y / d.n)}\nPredictive interval: ${d.lo}%–${d.hi}%`);
-    });
-
-    xlabel(f, 'Opioid claim rate (%)');
-}
-
 // sample size modifiers
 function renderPosterior() {
     const n = +$('claimsSlider').value;
@@ -991,7 +876,7 @@ function renderPosterior() {
     setText('claimsValue', integer(n));
     setText('priorValue', integer(phi));
 
-    setText('posteriorNote', `Posterior mean ${pct(p)}; prior weight ${pct(w * 100)}. WILSON NOTE: WE STILL NEED TO CHANGE CHANGE THIS TO A REAL EXAMPLE...`);
+    setText('posteriorNote', `Posterior mean ${pct(p)}; prior weight ${pct(w * 100)}. Illustrative example, not provider data.`);
 
     const rows = [
         { name: 'Peer expectation', v: 10, c: '#83a8c3' },
@@ -1025,13 +910,74 @@ function renderPosterior() {
         .text(d => pct(d.v));
 }
 
-extraRenderers.push(renderShrink, renderChange);
 extraSetup.push(() => {
     $('claimsSlider').addEventListener('input', renderPosterior);
     $('priorSlider').addEventListener('input', renderPosterior);
-    renderExamples();
-    renderPosterior();
 });
+
+// The map always renders; only the chosen supporting chart is drawn.
+const chartRenderers = {
+    specialty: renderSpecialty,
+    histogram: renderHistogram,
+    agreement: renderAgreement,
+    threshold: renderThreshold,
+    mortality: renderMortality,
+    shrinkage: renderShrink,
+    context: renderChange,
+    posterior: renderPosterior
+};
+
+function renderSelectedChart() {
+    if (!selectedChart) return;
+
+    // Some charts compare models rather than using the selected map model.
+    const context = `${scopeName()} · ${current.year}`;
+    const label = selectedChart === 'posterior'
+        ? 'Illustrative example · independent of dashboard filters'
+        : selectedChart === 'agreement'
+            ? `${context} · Comparing available models`
+            : selectedChart === 'shrinkage'
+                ? `${context} · Context-adjusted Bayes`
+                : selectedChart === 'context'
+                    ? `${context} · Empirical Bayes vs. Context-adjusted Bayes`
+                    : `${context} · ${names[current.model]}`;
+    setText('analysisScope', label);
+    chartRenderers[selectedChart]();
+}
+
+function selectChart(key) {
+    hideTip();
+    selectedChart = key && Object.prototype.hasOwnProperty.call(chartRenderers, key) ? key : null;
+    $('workspace').classList.toggle('has-chart', selectedChart !== null);
+    $('analysisPanel').hidden = selectedChart === null;
+    $('closeChart').hidden = selectedChart === null;
+
+    document.querySelectorAll('[data-chart-panel]').forEach(panel => {
+        panel.hidden = panel.dataset.chartPanel !== selectedChart;
+    });
+    document.querySelectorAll('[data-chart]').forEach(button => {
+        button.setAttribute('aria-pressed', String(button.dataset.chart === selectedChart));
+    });
+    // The SVGs have viewBoxes and resize through CSS, so the map does not
+    // need to be redrawn just because a supporting panel opens or closes.
+    renderSelectedChart();
+}
+
+function setupChartSelection() {
+    document.querySelectorAll('[data-chart]').forEach(button => {
+        button.disabled = false;
+        button.addEventListener('click', () => {
+            const key = button.dataset.chart;
+            selectChart(selectedChart === key ? null : key);
+        });
+    });
+    $('closeChart').addEventListener('click', () => {
+        const previous = selectedChart;
+        selectChart(null);
+        const button = document.querySelector(`[data-chart="${previous}"]`);
+        if (button) button.focus();
+    });
+}
 
 // CHART FUNCTIONS
 
@@ -1042,7 +988,7 @@ function render() {
     renderSummary();
     renderMap();
     renderDetails();
-    extraRenderers.forEach(fn => fn());
+    renderSelectedChart();
 }
 
 Promise.all([
@@ -1100,6 +1046,7 @@ Promise.all([
     });
 
     extraSetup.forEach(fn => fn());
+    setupChartSelection();
     render();
     setText('status', '');
 }).catch(e => {

@@ -114,140 +114,121 @@
             <div class="notice" id="coverageNote">
             </div>
 
-            <section class="panel map-panel">
-
-                <div class="panel-head">
-                    <div>
-                        
-                        <!-- <div class="eyebrow">
-                            01 / GEOGRAPHY
-                        </div> -->
-                        <h2 id="mapTitle">
-                            Geographic overview
-                        </h2>
-                            <p id="mapNote">
-                            </p>
-                        </div>
-                        <!-- we get this after we select a speocific state -->
-                        <button hidden="" id="back">
-                        Back to all states
-                        </button>
-                    </div>
-                    <div class="map-layout">
-                        <div>
-                            <svg aria-label="Interactive choropleth" id="choropleth" viewbox="0 0 860 475">
-                            </svg>
-                                <div class="legend" id="legend">
-                                </div>
-                            </div>
-                            <!-- side bar -->
-                        <aside aria-live="polite" id="details">
-                    </aside>
+            <!-- Select one supporting visualization, or leave the map on its own. -->
+            <section class="visualization-controls" aria-labelledby="visualizationHeading">
+                <div class="visualization-heading">
+                    <h2 id="visualizationHeading">Explore prescribing patterns</h2>
+                    <button type="button" id="closeChart" hidden>Close graph</button>
+                </div>
+                <p>Choose a graph to display alongside the map</p>
+                <div class="chart-buttons" role="group" aria-label="Supporting visualization">
+                    <button type="button" class="chart-button" data-chart="specialty" aria-pressed="false" aria-controls="chart-specialty" disabled>By Specialty Bar Graph</button>
+                    <button type="button" class="chart-button" data-chart="histogram" aria-pressed="false" aria-controls="chart-histogram" disabled>Score distribution</button>
+                    <button type="button" class="chart-button" data-chart="agreement" aria-pressed="false" aria-controls="chart-agreement" disabled>Model agreement</button>
+                    <button type="button" class="chart-button" data-chart="threshold" aria-pressed="false" aria-controls="chart-threshold" disabled>Threshold sensitivity</button>
+                    <button type="button" class="chart-button" data-chart="mortality" aria-pressed="false" aria-controls="chart-mortality" disabled>County mortality</button>
+                    <button type="button" class="chart-button" data-chart="shrinkage" aria-pressed="false" aria-controls="chart-shrinkage" disabled>Bayesian shrinkage</button>
+                    <button type="button" class="chart-button" data-chart="context" aria-pressed="false" aria-controls="chart-context" disabled>Contextual adjustment</button>
+                    <button type="button" class="chart-button" data-chart="posterior" aria-pressed="false" aria-controls="chart-posterior" disabled>Posterior shrinkage</button>
                 </div>
             </section>
 
+            <div class="visualization-workspace" id="workspace">
+                <section class="panel map-panel">
 
-        <section class="section-head">
-            <!-- <div class="eyebrow">02 / LINKED EXPLORATION</div> -->
-            <h2>Comparing Prescribing Patterns</h2>
-            <p>Charts follow the year and state filters. County selection highlights its mortality observation and updates the map detail; other charts remain state-level.</p>
-        </section>
+                    <div class="panel-head">
+                        <div>
 
-        <div class="chart-grid">
+                            <!-- <div class="eyebrow">
+                                01 / GEOGRAPHY
+                            </div> -->
+                            <h2 id="mapTitle">
+                                Geographic overview
+                            </h2>
+                                <p id="mapNote">
+                                </p>
+                            </div>
+                            <!-- we get this after we select a speocific state -->
+                            <button hidden="" id="back">
+                            Back to all states
+                            </button>
+                        </div>
+                        <div class="map-layout">
+                            <div>
+                                <svg aria-label="Interactive choropleth" id="choropleth" viewBox="0 0 860 475">
+                                </svg>
+                                    <div class="legend" id="legend">
+                                    </div>
+                                </div>
+                                <!-- side bar -->
+                            <aside aria-live="polite" id="details">
+                        </aside>
+                    </div>
+                </section>
 
-            <section class="panel">
-                <h3>Specialty flag rates</h3>
-                <p id="specialtyNote"></p>
-                <svg id="specialtyChart"></svg>
-            </section>
+                <section class="panel analysis-panel" id="analysisPanel" aria-label="Selected supporting visualization" hidden>
+                    <p class="analysis-scope" id="analysisScope" aria-live="polite"></p>
+                    <section class="analysis-chart" id="chart-specialty" data-chart-panel="specialty" hidden>
+                        <h3>By Specialty Bar Graph</h3>
+                        <p id="specialtyNote"></p>
+                        <svg id="specialtyChart"></svg>
+                    </section>
+                    <section class="analysis-chart" id="chart-histogram" data-chart-panel="histogram" hidden>
+                        <h3>Score distribution</h3>
+                        <p id="histNote"></p>
+                        <svg id="histChart"></svg>
+                    </section>
+                    <section class="analysis-chart" id="chart-agreement" data-chart-panel="agreement" hidden>
+                        <h3>Model agreement</h3>
+                        <p>Jaccard similarity measures overlap among recorded flags. Select a cell to see counts.</p>
 
-            <section class="panel">
-                <h3>Score distribution</h3>
-                <p id="histNote"></p>
-                <svg id="histChart"></svg>
-            </section>
-
-            <section class="panel">
-                <h3>Model agreement</h3>
-                <!-- <p>Jaccard similarity of recorded flags (intersection ÷ union). Select a cell to see counts.</p> -->
-                 <p> We use Jaccard similarity to show much the models agree on their predicted anomalous provider</p>
-
-                <svg id="agreementChart"></svg>
-                <!-- updates with pairwise intersection or union -->
-                <div class="chart-note" id="agreementDetail"></div>
-            </section>
-
-            <section class="panel">
-                <h3>Threshold sensitivity</h3>
-                <p id="thresholdNote"></p>
-                <label class="slider-label">
-                    Explore threshold
-                    <output id="thresholdValue"></output>
-                    <input id="thresholdSlider" max="1" min="0" step="1" type="range" value="0"/>
-                </label>
-                <svg id="thresholdChart"></svg>
-            </section>
-
-            <section class="panel">
-                <h3>County mortality vs. flag rate</h3>
-                <p id="mortalityNote"></p>
-                <svg id="mortalityChart"></svg>
-            </section>
-
-            <!-- // should we get rid of this graph? -->
-            <!-- <section class="panel">
-                <h3>Geographic peer groups</h3>
-                <p>Wilson - I'm thinking we remove this????</p>
-                <svg id="peerChart"></svg>
-            </section> -->
-
-        </div>
-
-
-        <!-- <section class="section-head">
-            <div class="eyebrow">03 / BAYESIAN EXPLANATION</div>
-            <h2>Understand the model</h2>
-            <p>Predictions are statistical signals, not determinations of inappropriate prescribing.</p>
-        </section> -->
-
-
-        <!-- BAYESIAN SECTION -->
-
-
-
-        <div class="chart-grid">
-            <section class="panel">
-                <h3>Bayesian shrinkage by claims volume</h3>
-                <p id="shrinkNote"></p>
-                <svg id="shrinkChart"></svg>
-            </section>
-            <section class="panel">
-                <h3>Effect of contextual adjustment</h3>
-                <p id="changeNote"></p>
-                <svg id="changeChart"></svg>
-            </section>
-            <section class="panel">
-                <h3>Observed vs. expected prescribing</h3>
-                <p>WILSON NOTE: WE STILL NEED TO ADD THIS PART IN</p>
-                <svg id="exampleChart"></svg>
-            </section>
-            <section class="panel">
-                <h3>Explore posterior shrinkage</h3>
-                <p>Illustrative calculation: a 10% peer expectation and 40% observed rate.</p>
-                <label class="slider-label">
-                    Total claims
-                    <output id="claimsValue"></output>
-                    <input id="claimsSlider" max="1000" min="10" step="10" type="range" value="50"/>
-                </label>
-                <label class="slider-label">
-                    Prior concentration
-                    <output id="priorValue"></output>
-                    <input id="priorSlider" max="200" min="1" type="range" value="20"/>
-                </label>
-                <svg id="posteriorChart"></svg>
-                <div class="chart-note" id="posteriorNote"></div>
-            </section>
-        </div>
+                        <svg id="agreementChart"></svg>
+                        <div class="chart-note" id="agreementDetail"></div>
+                    </section>
+                    <section class="analysis-chart" id="chart-threshold" data-chart-panel="threshold" hidden>
+                        <h3>Threshold sensitivity</h3>
+                        <p id="thresholdNote"></p>
+                        <label class="slider-label">
+                            Explore threshold
+                            <output id="thresholdValue"></output>
+                            <input id="thresholdSlider" max="1" min="0" step="1" type="range" value="0"/>
+                        </label>
+                        <svg id="thresholdChart"></svg>
+                    </section>
+                    <section class="analysis-chart" id="chart-mortality" data-chart-panel="mortality" hidden>
+                        <h3>County mortality vs. flag rate</h3>
+                        <p id="mortalityNote"></p>
+                        <svg id="mortalityChart"></svg>
+                    </section>
+                    <section class="analysis-chart" id="chart-shrinkage" data-chart-panel="shrinkage" hidden>
+                        <h3>Bayesian shrinkage by claims volume</h3>
+                        <p id="shrinkNote"></p>
+                        <svg id="shrinkChart"></svg>
+                    </section>
+                    <section class="analysis-chart" id="chart-context" data-chart-panel="context" hidden>
+                        <h3>Effect of contextual adjustment</h3>
+                        <p id="changeNote"></p>
+                        <svg id="changeChart"></svg>
+                    </section>
+                    <section class="analysis-chart" id="chart-posterior" data-chart-panel="posterior" hidden>
+                        <h3>Explore posterior shrinkage</h3>
+                        <p>Illustrative calculation: a 10% peer expectation and 40% observed rate.</p>
+                        <label class="slider-label">
+                            Total claims
+                            <output id="claimsValue"></output>
+                            <input id="claimsSlider" max="1000" min="10" step="10" type="range" value="50"/>
+                        </label>
+                        <label class="slider-label">
+                            Prior concentration
+                            <output id="priorValue"></output>
+                            <input id="priorSlider" max="200" min="1" type="range" value="20"/>
+                        </label>
+                        <svg id="posteriorChart"></svg>
+                        <div class="chart-note" id="posteriorNote"></div>
+                    </section>
+                </section>
+            </div>
+            <p class="dashboard-caveat">Flags are statistical signals, not evidence of misconduct. County selection updates map details and highlights the mortality observation; other data-driven charts use the selected state or national scope.</p>
 
         <!-- METHODS AND DATA CAVEATS -->
 

@@ -481,3 +481,109 @@ footer {
         flex-wrap:wrap
     }
 }
+
+/* Map-first workspace: one optional supporting visualization. */
+.visualization-controls {
+    margin: 24px 0 14px;
+}
+.visualization-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.visualization-controls p {
+    font-size: 13px;
+    margin: 4px 0 12px;
+}
+.chart-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.chart-button {
+    border: 1px solid #bccbd9;
+    color: #2f5f8f;
+    background: #fff;
+    min-height: 36px;
+    padding: 7px 12px;
+    border-radius: 4px;
+}
+.chart-button:hover {
+    background: #edf3f9;
+}
+.chart-button[aria-pressed="true"] {
+    background: #2f5f8f;
+    color: #fff;
+    border-color: #2f5f8f;
+}
+.chart-button:disabled {
+    opacity: .55;
+    cursor: default;
+}
+.visualization-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+}
+.visualization-workspace.has-chart {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+}
+.visualization-workspace > .panel {
+    min-width: 0;
+    margin-bottom: 0;
+}
+.visualization-workspace.has-chart .map-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+}
+.visualization-workspace.has-chart .map-layout aside {
+    margin-top: 0;
+}
+.analysis-panel {
+    border-left: 1px solid #cbd5e1;
+    padding-left: 20px;
+}
+.analysis-panel[hidden], .analysis-chart[hidden] {
+    display: none;
+}
+.analysis-scope {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+.analysis-chart p {
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+.analysis-chart svg {
+    width: 100%;
+    height: auto;
+}
+.dashboard-caveat {
+    font-size: 12px;
+    margin: 12px 0 24px;
+}
+@media (max-width: 1050px) {
+    .visualization-workspace.has-chart {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .analysis-panel {
+        border-left: 0;
+        padding-left: 0;
+    }
+}
+@media (max-width: 650px) {
+    .visualization-workspace {
+        gap: 12px;
+    }
+    .visualization-workspace > .panel {
+        padding-left: 0;
+        padding-right: 0;
+    }
+    .chart-button {
+        font-size: 12px;
+    }
+}
