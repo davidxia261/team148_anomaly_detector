@@ -1,0 +1,9 @@
+definition,model,flagged_match,flagged_total,unflagged_match,unflagged_total,odds_ratio,fisher_p
+Current list,stat,12,13818,230,1091351,4.123428377076129,6.591173596835862e-05
+Current list,iforest,8,2869,234,1102300,13.169335926413872,3.097969557199002e-07
+Current list,eb,15,13067,227,1092102,5.527913760073228,2.7825912336095827e-07
+Current list,ctx,16,12881,226,1092288,6.009648184516542,3.840501984236833e-08
+Known active at 2024 year end,stat,0,13818,30,1091351,0.0,1.0
+Known active at 2024 year end,iforest,0,2869,30,1102300,0.0,1.0
+Known active at 2024 year end,eb,0,13067,30,1092102,0.0,1.0
+Known active at 2024 year end,ctx,0,12881,30,1092288,0.0,1.0

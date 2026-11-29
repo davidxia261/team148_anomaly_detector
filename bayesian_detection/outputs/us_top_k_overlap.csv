@@ -1,0 +1,4 @@
+model_a,model_b,k,overlap,overlap_fraction
+anomaly_score,eb_score,11051,6302,0.5702651343769795
+anomaly_score,ctx_score,11051,6281,0.5683648538593793
+eb_score,ctx_score,11051,9222,0.8344946158718668

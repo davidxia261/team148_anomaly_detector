@@ -1,0 +1,9 @@
+definition,model,flagged_match,flagged_total,unflagged_match,unflagged_total,odds_ratio,fisher_p
+Any current-list NPI match,Statistical,1,1317,15,78369,3.9693009118541034,0.2340763904656548
+Any current-list NPI match,Isolation Forest,1,159,15,79527,33.549367088607596,0.03145488147736744
+Any current-list NPI match,Empirical Bayes,0,1256,16,78430,0.0,1.0
+Any current-list NPI match,Context adjusted,1,1211,15,78475,4.322865013774105,0.21733004435485714
+Known exclusion active at 2024 year end,Statistical,0,1317,2,78369,0.0,1.0
+Known exclusion active at 2024 year end,Isolation Forest,0,159,2,79527,0.0,1.0
+Known exclusion active at 2024 year end,Empirical Bayes,0,1256,2,78430,0.0,1.0
+Known exclusion active at 2024 year end,Context adjusted,0,1211,2,78475,0.0,1.0

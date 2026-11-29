@@ -1,0 +1,39 @@
+county_fips,year,deaths,population,mortality_rate_per_100k,mortality_rate_type,county_name,mortality_rate_ci_lower,mortality_rate_ci_upper,mortality_rate_status
+36001,2024,49,319964,15.3,crude,"Albany County, NY",11.3,20.2,reported
+36005,2024,545,1384724,39.4,crude,"Bronx County, NY",36.1,42.7,reported
+36007,2024,47,196397,23.9,crude,"Broome County, NY",17.6,31.8,reported
+36009,2024,10,75475,13.2,crude,"Cattaraugus County, NY",6.4,24.4,reported
+36011,2024,10,74567,13.4,crude,"Cayuga County, NY",6.4,24.7,reported
+36013,2024,29,124105,23.4,crude,"Chautauqua County, NY",15.6,33.6,reported
+36015,2024,16,81115,19.7,crude,"Chemung County, NY",11.3,32.0,reported
+36027,2024,59,299963,19.7,crude,"Dutchess County, NY",15.0,25.4,reported
+36029,2024,252,950602,26.5,crude,"Erie County, NY",23.2,29.8,reported
+36035,2024,12,52073,23.0,crude,"Fulton County, NY",11.9,40.3,reported
+36037,2024,11,57604,19.1,crude,"Genesee County, NY",9.5,34.2,reported
+36039,2024,11,46903,23.5,crude,"Greene County, NY",11.7,42.0,reported
+36045,2024,13,113140,11.5,crude,"Jefferson County, NY",6.1,19.6,reported
+36047,2024,402,2617631,15.4,crude,"Kings County, NY",13.9,16.9,reported
+36055,2024,206,752202,27.4,crude,"Monroe County, NY",23.6,31.1,reported
+36057,2024,11,49648,22.2,crude,"Montgomery County, NY",11.1,39.6,reported
+36059,2024,139,1392438,10.0,crude,"Nassau County, NY",8.3,11.6,reported
+36061,2024,309,1660664,18.6,crude,"New York County, NY",16.5,20.7,reported
+36063,2024,53,209570,25.3,crude,"Niagara County, NY",18.9,33.1,reported
+36065,2024,39,228347,17.1,crude,"Oneida County, NY",12.1,23.3,reported
+36067,2024,89,469812,18.9,crude,"Onondaga County, NY",15.2,23.3,reported
+36069,2024,14,113012,12.4,crude,"Ontario County, NY",6.8,20.8,reported
+36071,2024,50,411767,12.1,crude,"Orange County, NY",9.0,16.0,reported
+36075,2024,25,118305,21.1,crude,"Oswego County, NY",13.7,31.2,reported
+36077,2024,10,60524,16.5,crude,"Otsego County, NY",7.9,30.4,reported
+36081,2024,271,2316841,11.7,crude,"Queens County, NY",10.3,13.1,reported
+36083,2024,38,160749,23.6,crude,"Rensselaer County, NY",16.7,32.4,reported
+36085,2024,77,498212,15.5,crude,"Richmond County, NY",12.2,19.3,reported
+36087,2024,23,348144,6.6,crude,"Rockland County, NY",4.2,9.9,reported
+36089,2024,13,106198,12.2,crude,"St. Lawrence County, NY",6.5,20.9,reported
+36091,2024,15,240360,6.2,crude,"Saratoga County, NY",3.5,10.3,reported
+36093,2024,27,162261,16.6,crude,"Schenectady County, NY",11.0,24.2,reported
+36101,2024,12,92015,13.0,crude,"Steuben County, NY",6.7,22.8,reported
+36103,2024,256,1535909,16.7,crude,"Suffolk County, NY",14.6,18.7,reported
+36105,2024,27,80450,33.6,crude,"Sullivan County, NY",22.1,48.8,reported
+36109,2024,15,105602,14.2,crude,"Tompkins County, NY",7.9,23.4,reported
+36111,2024,36,182977,19.7,crude,"Ulster County, NY",13.8,27.2,reported
+36119,2024,76,1006447,7.6,crude,"Westchester County, NY",5.9,9.5,reported

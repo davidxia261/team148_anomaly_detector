@@ -1,0 +1,17 @@
+/bayesian_detection/outputs/us_modeling_2022.csv filter=lfs diff=lfs merge=lfs -text
+/bayesian_detection/outputs/us_modeling_2023.csv filter=lfs diff=lfs merge=lfs -text
+/bayesian_detection/outputs/us_modeling_2024.csv filter=lfs diff=lfs merge=lfs -text
+/bayesian_detection/outputs/us_results_2023.csv filter=lfs diff=lfs merge=lfs -text
+/bayesian_detection/outputs/us_results_2023.csv.gz filter=lfs diff=lfs merge=lfs -text
+/bayesian_detection/outputs/us_results_2024.csv filter=lfs diff=lfs merge=lfs -text
+/bayesian_detection/outputs/us_results_2024.csv.gz filter=lfs diff=lfs merge=lfs -text
+/data/opioid_claims_2022.csv filter=lfs diff=lfs merge=lfs -text
+/data/opioid_claims_2022_2024.csv filter=lfs diff=lfs merge=lfs -text
+/data/opioid_claims_2022_2024.csv.gz filter=lfs diff=lfs merge=lfs -text
+/data/opioid_claims_2023.csv filter=lfs diff=lfs merge=lfs -text
+/data/opioid_claims_2024.csv filter=lfs diff=lfs merge=lfs -text
+/data/providers_2022.csv filter=lfs diff=lfs merge=lfs -text
+/data/providers_2023.csv filter=lfs diff=lfs merge=lfs -text
+/data/providers_2024.csv filter=lfs diff=lfs merge=lfs -text
+/data/providers_scored_2022_2024.csv filter=lfs diff=lfs merge=lfs -text
+/data/providers_scored_2022_2024.csv.gz filter=lfs diff=lfs merge=lfs -text

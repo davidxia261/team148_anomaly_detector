@@ -1,0 +1,3 @@
+model,iterations,objective,converged,seconds,training_n,mean_parameters,dispersion_parameters
+eb,228,23106439.78132099,True,10.642606999957934,150000,76,76
+ctx,252,23103124.391739316,True,11.920265374938026,150000,670,76

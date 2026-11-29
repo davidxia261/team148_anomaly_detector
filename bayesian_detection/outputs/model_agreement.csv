@@ -1,0 +1,7 @@
+model_a,model_b,both,union,jaccard
+Statistical,Isolation Forest,101,1375,0.07345454545454545
+Statistical,Empirical Bayes,928,1645,0.5641337386018237
+Statistical,Context adjusted,916,1612,0.5682382133995038
+Isolation Forest,Empirical Bayes,84,1331,0.06311044327573254
+Isolation Forest,Context adjusted,88,1282,0.0686427457098284
+Empirical Bayes,Context adjusted,1019,1448,0.7037292817679558
