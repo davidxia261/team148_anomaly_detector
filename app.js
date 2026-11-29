@@ -839,7 +839,7 @@ extraSetup.push(() => {
 // prioir contributes via bayesian framework ... probs... 
 function renderShrink() {
     const rows = scoped('shrinkage');
-    setText('shrinkNote', 'Context-adjusted Bayes: median prior weight by claim volume. Hover for median absolute posterior change.');
+    setText('shrinkNote', 'Context-AWARE Bayes');
 
     if (!rows.length) {
         return empty('shrinkChart', 'Bayesian estimates unavailable for 2022');
@@ -885,7 +885,8 @@ function renderChange() {
         { label: 'Context-only flags', n: r.ctx_flagged - a.both, c: colors.ctx }
     ];
 
-    setText('changeNote', `${integer(rows[0].n + rows[2].n)} providers change flagging status. This compares calibrated flags, not individual rank changes.`);
+    // calculates and displays the number of providers whose anomaly flagging status changes when switching between two models
+    setText('changeNote', `${integer(rows[0].n + rows[2].n)} providers change flagging status. WILSON NOTE: we're showing how the number of providers cha nges when swapping between models`);
 
     const f = frame('changeChart', 560, 285, { top: 20, right: 65, bottom: 42, left: 145 });
     const x = d3.scaleLinear().domain([0, d3.max(rows, d => d.n) || 1]).nice().range([0, f.w]);
@@ -974,7 +975,8 @@ function renderPosterior() {
 
     setText('claimsValue', integer(n));
     setText('priorValue', integer(phi));
-    setText('posteriorNote', `Posterior mean ${pct(p)}; prior weight ${pct(w * 100)}. This is a hypothetical example, not a fitted provider prediction.`);
+
+    setText('posteriorNote', `Posterior mean ${pct(p)}; prior weight ${pct(w * 100)}. WILSON NOTE: WE STILL NEED TO CHANGE CHANGE THIS TO A REAL EXAMPLE...`);
 
     const rows = [
         { name: 'Peer expectation', v: 10, c: '#83a8c3' },

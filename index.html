@@ -33,7 +33,7 @@
             <section aria-label="Dashboard filters" class="controls panel">
 
                 <label>
-                Reporting year
+                Choose year
                     <select id="yearDropdown">
                         <option>
                             2024
@@ -48,7 +48,7 @@
                 </label>
 
                 <label>
-                Detection method
+                Statistical Method
                 <select id="modelDropdown">
                     <option value="ctx">
                         Context-adjusted Bayes
@@ -66,7 +66,7 @@
                 </label>
 
                 <label>
-                Geography
+                Select Location
                     <!-- We populate this using the states-10m.json  in app.js -->
                     <select id="stateDropdown">
                         <option value="US">
@@ -191,9 +191,10 @@
                 <svg id="mortalityChart"></svg>
             </section>
 
+            // should we get rid of this graph?
             <section class="panel">
                 <h3>Geographic peer groups</h3>
-                <p>Original detector's peer-level assignments, by year.</p>
+                <p>Wilson - I'm thinking we remove this????</p>
                 <svg id="peerChart"></svg>
             </section>
 
@@ -224,7 +225,7 @@
             </section>
             <section class="panel">
                 <h3>Observed vs. expected prescribing</h3>
-                <p>Synthetic examples only. Bars show 95% prior predictive intervals; dots show expected rates and crosses show observed rates.</p>
+                <p>WILSON NOTE: WE STILL NEED TO ADD THIS PART IN</p>
                 <svg id="exampleChart"></svg>
             </section>
             <section class="panel">
@@ -247,14 +248,14 @@
 
         <!-- METHODS AND DATA CAVEATS -->
 
-        <section class="panel methods">
+        <!-- <section class="panel methods">
             <h2>Data and interpretation</h2>
             <p>CMS Medicare Part D scored cohort; HUD–USPS ZIP-to-county mapping; CDC WONDER opioid-involved overdose mortality; HHS-OIG LEIE for offline evaluation. Counts are provider-year observations, not necessarily distinct people across years. Bayesian models were trained on a 150,000-record 2022 sample, calibrated on 2023 and evaluated on 2024; no Bayesian scores are available in 2022.</p>
             <p>County maps and mortality scatterplots omit flag rates for groups with fewer than 20 providers; specialty charts require at least 100. Missing mortality is not zero. Geographic assignment is an approximation; some providers have no usable county boundary. Isolation Forest flags are reported as recorded over the full cohort, with alternative-score coverage displayed separately; eligibility remains unverified. Bayesian scores and statistical scores have different scales. Threshold exploration does not change the calibrated flags on other charts. Mortality associations are ecological and noncausal. No provider identifiers or individual rankings are included.</p>
         </section>
         <footer>
             Team 148 · Local research prototype · Medicare Part D 2022–2024
-        </footer>
+        </footer> -->
             
 
         </main>
