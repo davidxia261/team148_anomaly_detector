@@ -13,13 +13,14 @@
     <header>
         <div class="wrap">
             <div class="eyebrow">
-            TEAM 148 · CSE 6242 · VISUAL ANALYTICS
+            TEAM 148 · CSE 6242 Project
             </div>
             <h1>
             Interactive Opioid Prescription Anomaly Detector
             </h1>
             <p>
-            Explore peer-relative prescribing patterns across Medicare Part D, 2022–2024.
+
+            <!-- Explore peer-relative prescribing patterns across Medicare Part D, 2022–2024. -->
             </p>
         </div>
     </header>
@@ -92,9 +93,9 @@
                     <option value="mortality">
                         Opioid overdose mortality (county)
                     </option>
-                    <option value="coverage">
+                    <!-- <option value="coverage">
                         Alternative score coverage (%)
-                    </option>
+                    </option> -->
                 </select>
                 </label>
 
@@ -118,9 +119,9 @@
                 <div class="panel-head">
                     <div>
                         
-                        <div class="eyebrow">
+                        <!-- <div class="eyebrow">
                             01 / GEOGRAPHY
-                        </div>
+                        </div> -->
                         <h2 id="mapTitle">
                             Geographic overview
                         </h2>
@@ -147,8 +148,8 @@
 
 
         <section class="section-head">
-            <div class="eyebrow">02 / LINKED EXPLORATION</div>
-            <h2>Compare prescribing patterns</h2>
+            <!-- <div class="eyebrow">02 / LINKED EXPLORATION</div> -->
+            <h2>Comparing Prescribing Patterns</h2>
             <p>Charts follow the year and state filters. County selection highlights its mortality observation and updates the map detail; other charts remain state-level.</p>
         </section>
 
@@ -168,7 +169,9 @@
 
             <section class="panel">
                 <h3>Model agreement</h3>
-                <p>Jaccard similarity of recorded flags (intersection ÷ union). Select a cell to see counts.</p>
+                <!-- <p>Jaccard similarity of recorded flags (intersection ÷ union). Select a cell to see counts.</p> -->
+                 <p> We use Jaccard similarity to show much the models agree on their predicted anomalous provider</p>
+
                 <svg id="agreementChart"></svg>
                 <!-- updates with pairwise intersection or union -->
                 <div class="chart-note" id="agreementDetail"></div>
@@ -191,21 +194,21 @@
                 <svg id="mortalityChart"></svg>
             </section>
 
-            // should we get rid of this graph?
-            <section class="panel">
+            <!-- // should we get rid of this graph? -->
+            <!-- <section class="panel">
                 <h3>Geographic peer groups</h3>
                 <p>Wilson - I'm thinking we remove this????</p>
                 <svg id="peerChart"></svg>
-            </section>
+            </section> -->
 
         </div>
 
 
-        <section class="section-head">
+        <!-- <section class="section-head">
             <div class="eyebrow">03 / BAYESIAN EXPLANATION</div>
             <h2>Understand the model</h2>
             <p>Predictions are statistical signals, not determinations of inappropriate prescribing.</p>
-        </section>
+        </section> -->
 
 
         <!-- BAYESIAN SECTION -->

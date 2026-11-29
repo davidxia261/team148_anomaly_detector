@@ -24,11 +24,12 @@ const names = {
 };
 
 const colors = {
-    stat: '#536d83',
-    iforest: '#a77939',
-    eb: '#517cc1',
-    ctx: '#147f88'
+    stat: '#5c6f82',
+    iforest: '#8aa0b8',
+    eb: '#4f78a8',
+    ctx: '#2f5f8f'
 };
+
 const models = Object.keys(names);
 
 const metrics = {
@@ -40,7 +41,9 @@ const metrics = {
     coverage: 'Alternative score coverage (%)'
 };
 
-const palette = ['#e4f2f2', '#add8d9', '#6ab4bb', '#2f8c98', '#115466'];
+// const palette = ['#e4f2f2', '#add8d9', '#6ab4bb', '#2f8c98', '#115466'];
+const palette = ['#edf3f9', '#cddced', '#9fbddb', '#5f8fbd', '#2f5f8f'];
+
 const missing = '#d9dfe2';
 
 
@@ -238,8 +241,8 @@ function renderSummary() {
     setText('scopeNote', `${scopeName()} · ${current.year} · ${names[current.model]}${current.year === 2022 ? ' · training year' : ''}`);
 
     const vals = [
-        ['Providers in cohort', integer(r.n_providers)],
-        ['Opioid claims', integer(r.opioid_claims)],
+        ['Number of Providers', integer(r.n_providers)],
+        ['Number Opioid claims', integer(r.opioid_claims)],
         ['Recorded flags', integer(r[current.model + '_flagged'])],
         ['Recorded flag rate', pct(r[current.model + '_rate_pct'])]
     ];
@@ -255,14 +258,14 @@ function renderSummary() {
         return el;
     }));
 
-    setText(
-        'coverageNote',
-        !available()
-            ? 'Bayesian scores are unavailable for 2022, the training year. Choose 2023 or 2024 to explore Bayesian results.'
-            : current.model === 'iforest'
-                ? `Alternative score coverage: ${pct(c?.score_coverage_pct)} (${integer(c?.score_available)} / ${integer(c?.n_providers)}). Recorded flag rate among score-present records: ${pct(c?.flag_rate_among_scored_pct)}. Eligibility and score provenance remain unverified; full-cohort flags are descriptive.`
-                : 'Scores identify deviations from modeled expectations; flags are not evidence of misconduct. Rates use the scored cohort as denominator.'
-    );
+    // setText(
+    //     'coverageNote',
+    //     !available()
+    //         ? 'Bayesian scores are unavailable for 2022, the training year. Choose 2023 or 2024 to explore Bayesian results.'
+    //         : current.model === 'iforest'
+    //             // ? `Alternative score coverage: ${pct(c?.score_coverage_pct)} (${integer(c?.score_available)} / ${integer(c?.n_providers)}). Recorded flag rate among score-present records: ${pct(c?.flag_rate_among_scored_pct)}. Eligibility and score provenance remain unverified; full-cohort flags are descriptive.`
+    //             // : 'Scores identify deviations from modeled expectations; flags are not evidence of misconduct. Rates use the scored cohort as denominator.'
+    // );
 }
 
 
@@ -284,7 +287,8 @@ function renderDetails() {
         ['Opioid claims', integer(r?.opioid_claims)],
         ['Recorded flags', isCounty && r?.n_providers < 20 ? 'Small group' : integer(r?.[current.model + '_flagged'])],
         ['Recorded flag rate', isCounty && r?.n_providers < 20 ? 'Small group' : pct(r?.[current.model + '_rate_pct'])],
-        ['Alternative score coverage', pct(c?.score_coverage_pct)]
+        // [How come only some of the datapoints have an alternative score?]
+        // ['Alternative score coverage', pct(c?.score_coverage_pct)]
     ];
 
     // show mortality if we are looking at the counties
@@ -498,7 +502,9 @@ function ylabel(f, label) {
 
 // compare the flag rates across different specialties
 function renderSpecialty() {
-    setText('specialtyNote', `Top 12 specialties by ${names[current.model]} recorded flag rate; minimum 100 providers.`);
+    // setText('specialtyNote', `Top 12 specialties by ${names[current.model]} recorded flag rate; minimum 100 providers.`);
+
+    setText('specialtyNote', `Top 12 specialties with greatest number of recorded flags`);
     // we will only use specialties with at least 100 providers
     const rows = scoped('specialty')
         .filter(d => d.n_providers >= 100 && num(d[current.model + '_rate_pct']) !== null)
@@ -556,7 +562,9 @@ function renderHistogram() {
         return empty('histChart', 'Continuous scores unavailable');
     }
 
-    setText('histNote', `Binned counts, logarithmic vertical scale. Outside bins: ${integer(rows[0].underflow)} below, ${integer(rows[0].overflow)} above. Dashed line = deployed cutoff.`);
+    // setText('histNote', `Binned counts, logarithmic vertical scale. Outside bins: ${integer(rows[0].underflow)} below, ${integer(rows[0].overflow)} above. Dashed line = deployed cutoff.`);
+    
+    setText('histNote', "Here we have the anomaly score on the x-axis and the number of providers on the y-axis");
 
     const f = frame('histChart');
     const x = d3.scaleLinear().domain([rows[0].bin_lo, rows[rows.length - 1].bin_hi]).range([0, f.w]);
@@ -690,7 +698,9 @@ function renderThreshold() {
 
     const selected = rows[thresholdIndex];
     setText('thresholdValue', `${selected.threshold.toFixed(2)} · ${pct(selected.flagged_pct)}`);
-    setText('thresholdNote', `Explore precomputed score cutoffs; deployed cutoff ${cutoff().toFixed(3)}. Other charts retain deployed flags.`);
+    // setText('thresholdNote', `Explore precomputed score cutoffs; deployed cutoff ${cutoff().toFixed(3)}. Other charts retain deployed flags.`);
+
+    setText('thresholdNote', "Threshold of anomaly score");
 
     const f = frame('thresholdChart');
     const x = d3.scaleLinear().domain(d3.extent(rows, d => d.threshold)).range([0, f.w]);
@@ -769,7 +779,10 @@ function renderPeer() {
     const rows = D.peer.filter(d => d.scope === current.scope);
     const f = frame('peerChart');
     const levels = ['county', 'state', 'national'];
-    const cc = ['#147f88', '#83a8c3', '#d9ad67'];
+    // const cc = ['#147f88', '#83a8c3', '#d9ad67'];
+
+    const cc = ['#2f5f8f', '#7f9bb8', '#c7d4e2'];
+
     const years = [2022, 2023, 2024];
 
     const x = d3.scaleBand().domain(years).range([0, f.w]).padding(.3);
@@ -828,7 +841,9 @@ function renderPeer() {
     ylabel(f, 'Share of provider records');
 }
 
-extraRenderers.push(renderSpecialty, renderHistogram, renderAgreement, renderThreshold, renderMortality, renderPeer);
+// extraRenderers.push(renderSpecialty, renderHistogram, renderAgreement, renderThreshold, renderMortality, renderPeer);
+extraRenderers.push(renderSpecialty, renderHistogram, renderAgreement, renderThreshold, renderMortality);
+
 extraSetup.push(() => {
     $('thresholdSlider').addEventListener('input', e => {
         thresholdIndex = +e.target.value;

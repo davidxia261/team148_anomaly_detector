@@ -52,7 +52,7 @@ body {
 * {
     box-sizing:border-box
 }
-body {
+/* body {
     margin:0;
     background:var(--paper);
     color:var(--ink);
@@ -100,11 +100,67 @@ p {
 }
 header .eyebrow {
     color:#9bd6e0
+} */
+
+
+body {
+    margin: 0;
+    background: #ffffff;
+    color: #1a202c;
+    font: 15px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
+header {
+    background: #ffffff;
+    color: #1a202c;
+    border-bottom: 2px solid #1a202c;
+    padding: 24px 0 20px;
+}
+header p {
+    color: #4a5568;
+    margin: 6px 0 0;
+}
+h1, h2, h3, p {
+    margin: 0;
+}
+h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+h2 {
+    font-size: 23px;
+    letter-spacing: -0.5px;
+}
+h3 {
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+p {
+    color: var(--muted);
+}
+.wrap {
+    max-width: 1370px;
+    margin: auto;
+    padding: 0 24px;
+}
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    font-weight: 750;
+    color: #388197;
+    margin-bottom: 5px;
+}
+header .eyebrow {
+    color: #4a5568;
+}
+
+
+
 main {
     padding-top:22px!important
 }
-.panel {
+/* .panel {
     background:var(--white);
     border:1px solid var(--border);
     border-radius:12px;
@@ -117,7 +173,29 @@ main {
     grid-template-columns:repeat(4,minmax(0,1fr)) auto;
     align-items:end;
     gap:13px
+} */
+
+
+.panel {
+    background: var(--white);
+    border: none;
+    border-top: 1px solid #cbd5e1;
+    border-radius: 0;
+    padding: 18px 0;
+    min-width: 0;
+    box-shadow: none;
 }
+.controls {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+    align-items: end;
+    gap: 13px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 14px 16px;
+}
+
+
 .controls label,.slider-label {
     font-size:12px;
     font-weight:650;
@@ -162,12 +240,25 @@ button:focus-visible,select:focus-visible,input:focus-visible,.geo:focus-visible
     grid-template-columns:repeat(4,1fr);
     gap:12px
 }
-.kpi {
+
+
+/* .kpi {
     background:#fff;
     border:1px solid var(--border);
     border-radius:10px;
     padding:15px 17px
+} */
+
+.kpi {
+    background: transparent;
+    border: none;
+    border-left: 3px solid #147f88;
+    border-radius: 0;
+    padding: 4px 14px;
 }
+
+
+
 .kpi span {
     display:block;
     color:var(--muted);
@@ -188,6 +279,11 @@ button:focus-visible,select:focus-visible,input:focus-visible,.geo:focus-visible
     margin:12px 0 20px;
     font-size:13px
 }
+
+.notice:empty {
+    display: none;
+}
+
 .map-layout {
     display:grid;
     grid-template-columns:minmax(0,3fr) minmax(220px,1fr);
@@ -264,9 +360,18 @@ svg text {
 .detail-row strong {
     text-align:right
 }
-.section-head {
+/* .section-head {
     margin:28px 0 13px
+} */
+
+
+.section-head {
+    border-top: 2px solid #1a202c;
+    padding-top: 14px;
+    margin: 36px 0 13px;
 }
+
+
 .section-head p {
     font-size:13px
 }
