@@ -174,13 +174,13 @@
                         <svg id="specialtyChart"></svg>
                     </section>
                     <section class="analysis-chart" id="chart-histogram" data-chart-panel="histogram" hidden>
-                        <h3>Score distribution</h3>
+                        <h3>Score Distribution</h3>
                         <p id="histNote"></p>
                         <svg id="histChart"></svg>
                     </section>
                     <section class="analysis-chart" id="chart-agreement" data-chart-panel="agreement" hidden>
-                        <h3>Model agreement</h3>
-                        <p>Jaccard similarity measures overlap among recorded flags. Select a cell to see counts.</p>
+                        <h3>Agreement Between Models</h3>
+                        <p>What percentage did models flag or agree?</p>
 
                         <svg id="agreementChart"></svg>
                         <div class="chart-note" id="agreementDetail"></div>
@@ -189,14 +189,14 @@
                         <h3>Threshold sensitivity</h3>
                         <p id="thresholdNote"></p>
                         <label class="slider-label">
-                            Explore threshold
+                            EEffect of Score Cutoff
                             <output id="thresholdValue"></output>
                             <input id="thresholdSlider" max="1" min="0" step="1" type="range" value="0"/>
                         </label>
                         <svg id="thresholdChart"></svg>
                     </section>
                     <section class="analysis-chart" id="chart-mortality" data-chart-panel="mortality" hidden>
-                        <h3>County mortality vs. flag rate</h3>
+                        <h3>Opioid Deaths vs. Anomalies</h3>
                         <p id="mortalityNote"></p>
                         <svg id="mortalityChart"></svg>
                     </section>
@@ -206,12 +206,12 @@
                         <svg id="shrinkChart"></svg>
                     </section>
                     <section class="analysis-chart" id="chart-context" data-chart-panel="context" hidden>
-                        <h3>Effect of contextual adjustment</h3>
+                        <h3>Effect of Adding Context</h3>
                         <p id="changeNote"></p>
                         <svg id="changeChart"></svg>
                     </section>
                     <section class="analysis-chart" id="chart-posterior" data-chart-panel="posterior" hidden>
-                        <h3>Explore posterior shrinkage</h3>
+                        <h3>How Bayesian Shrinkage Works</h3>
                         <p>Illustrative calculation: a 10% peer expectation and 40% observed rate.</p>
                         <label class="slider-label">
                             Total claims
