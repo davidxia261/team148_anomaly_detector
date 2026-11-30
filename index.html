@@ -189,7 +189,7 @@
                         <h3>Threshold sensitivity</h3>
                         <p id="thresholdNote"></p>
                         <label class="slider-label">
-                            EEffect of Score Cutoff
+                            <!-- Effect of Score Cutoff -->
                             <output id="thresholdValue"></output>
                             <input id="thresholdSlider" max="1" min="0" step="1" type="range" value="0"/>
                         </label>
@@ -197,7 +197,7 @@
                     </section>
                     <section class="analysis-chart" id="chart-mortality" data-chart-panel="mortality" hidden>
                         <h3>Opioid Deaths vs. Anomalies</h3>
-                        <p id="mortalityNote"></p>
+                        <p id="mortalityNote">Each dot is a county</p>
                         <svg id="mortalityChart"></svg>
                     </section>
                     <section class="analysis-chart" id="chart-shrinkage" data-chart-panel="shrinkage" hidden>
@@ -212,7 +212,8 @@
                     </section>
                     <section class="analysis-chart" id="chart-posterior" data-chart-panel="posterior" hidden>
                         <h3>How Bayesian Shrinkage Works</h3>
-                        <p>Illustrative calculation: a 10% peer expectation and 40% observed rate.</p>
+                        <p>NOT A REAL EXAMPLE: Illustrative calculation: a 10% peer expectation and 40% observed rate.</p>
+
                         <label class="slider-label">
                             Total claims
                             <output id="claimsValue"></output>

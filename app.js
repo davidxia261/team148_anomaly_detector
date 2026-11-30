@@ -701,7 +701,8 @@ function renderThreshold() {
     setText('thresholdValue', `${selected.threshold.toFixed(2)} · ${pct(selected.flagged_pct)}`);
     // setText('thresholdNote', `Explore precomputed score cutoffs; deployed cutoff ${cutoff().toFixed(3)}. Other charts retain deployed flags.`);
 
-    setText('thresholdNote', "Explore how the score cutoff affects the percentage flagged. The map and other charts retain their original flags.");
+    setText('thresholdNote', "Effect of Score Cutoff");
+    // setText("thesholdNote", "Effect of Score Cutoff")
 
     const f = frame('thresholdChart');
     const x = d3.scaleLinear().domain(d3.extent(rows, d => d.threshold)).range([0, f.w]);
@@ -737,8 +738,9 @@ function renderThreshold() {
 // counties with higher flag rates also have higher opioid mortality ... probably??
 function renderMortality() {
     const rows = countyRows().filter(d => d.n_providers >= 20 && num(d.mortality_rate_per_100k) !== null && num(d[current.model + '_rate_pct']) !== null);
-    setText('mortalityNote', `${integer(rows.length)} counties with reported crude rates and ≥20 providers. Missing mortality excluded; association is ecological, not causal.`);
+    // setText('mortalityNote', `${integer(rows.length)} counties with reported crude rates and ≥20 providers. Missing mortality excluded; association is ecological, not causal.`);
 
+    setText("mortalityNote", "Each dot is a county")
     if (!rows.length) {
         return empty('mortalityChart', 'No matched eligible counties');
     }
@@ -786,7 +788,9 @@ extraSetup.push(() => {
 // prioir contributes via bayesian framework ... probs... 
 function renderShrink() {
     const rows = scoped('shrinkage');
-    setText('shrinkNote', 'Context-adjusted Bayes: median prior weight by total claims.');
+    // setText('shrinkNote', 'Context-adjusted Bayes: median prior weight by total claims.');
+    setText('shrinkNote', 'Accounting for providers medical specialty, state + county, RUCA classification, age, and health risk score');
+
 
     if (!rows.length) {
         return empty('shrinkChart', 'Bayesian estimates unavailable for 2022');
@@ -833,7 +837,8 @@ function renderChange() {
     ];
 
     // calculates and displays the number of providers whose anomaly flagging status changes when switching between two models
-    setText('changeNote', `${integer(rows[0].n + rows[2].n)} providers change flagging status. Comparing Empirical Bayes with Context-adjusted Bayes.`);
+    // setText('changeNote', `${integer(rows[0].n + rows[2].n)} providers change flagging status. Comparing Empirical Bayes with Context-adjusted Bayes.`);
+    setText('changeNote', `Comparing Empirical Bayes with Context-adjusted Bayes.`);
 
     const f = frame('changeChart', 560, 285, { top: 20, right: 65, bottom: 42, left: 145 });
     const x = d3.scaleLinear().domain([0, d3.max(rows, d => d.n) || 1]).nice().range([0, f.w]);
