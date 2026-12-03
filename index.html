@@ -34,7 +34,7 @@
             <section aria-label="Dashboard filters" class="controls panel">
 
                 <label>
-                Choose year
+                Year
                     <select id="yearDropdown">
                         <option>
                             2024
@@ -49,7 +49,25 @@
                 </label>
 
                 <label>
-                Statistical Method
+                State
+                    <!-- We populate this using the states-10m.json  in app.js -->
+                    <select id="stateDropdown">
+                        <option value="US">
+                            All
+                        </option>
+                    </select>
+                </label>
+                
+                <!--: START - county search -->
+                <label>
+                County
+                    <input id="countySearch" type="text" list="countyList" placeholder="e.g. Albany, NY" autocomplete="off">
+                    <datalist id="countyList"></datalist>
+                </label>
+                <!--: END - county search -->
+                
+                <label>
+                Model
                 <select id="modelDropdown">
                     <option value="ctx">
                         Context-adjusted Bayes
@@ -58,25 +76,16 @@
                         Empirical Bayes
                     </option>
                     <option value="stat">
-                        Statistical detector
+                        Statistical Detector
                     </option>
                     <option value="iforest">
                         Isolation Forest
                     </option>
                 </select>
                 </label>
-
+                
                 <label>
-                Select Location
-                    <!-- We populate this using the states-10m.json  in app.js -->
-                    <select id="stateDropdown">
-                        <option value="US">
-                            United States
-                        </option>
-                    </select>
-                </label>
-                <label>
-                Map metric
+                Metric
                 <select id="metricDropdown">
                     <option value="rate">
                         Flagged providers (%)
@@ -129,7 +138,6 @@
                     <button type="button" class="chart-button" data-chart="mortality" aria-pressed="false" aria-controls="chart-mortality" disabled>County mortality</button>
                     <button type="button" class="chart-button" data-chart="shrinkage" aria-pressed="false" aria-controls="chart-shrinkage" disabled>Bayesian shrinkage</button>
                     <button type="button" class="chart-button" data-chart="context" aria-pressed="false" aria-controls="chart-context" disabled>Contextual adjustment</button>
-                    <button type="button" class="chart-button" data-chart="posterior" aria-pressed="false" aria-controls="chart-posterior" disabled>Posterior shrinkage</button>
                 </div>
             </section>
 
