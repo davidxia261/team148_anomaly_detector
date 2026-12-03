@@ -52,6 +52,7 @@ let D = {};
 let stateNames = {};
 let stateIds = {};
 let countyNames = {};
+let countyPlaces = [];
 
 // defaults
 let current = { year: 2024, model: 'ctx', scope: 'US', metric: 'rate', county: null };
@@ -185,6 +186,15 @@ function activate(sel, fn) {
         });
 }
 
+// keep the search box in sync with the selected county
+function syncCountySearch() {
+    const box = $('countySearch');
+    if (!box) return;
+    box.value = current.county
+        ? `${countyNames[current.county] || current.county}, ${stateIds[current.county.slice(0, 2)] || ''}`
+        : '';
+}
+
 function chooseState(s) {
     current.scope = s;
     current.county = null;
@@ -195,6 +205,7 @@ function chooseState(s) {
 function chooseCounty(id) {
     current.county = id;
     renderDetails();
+    syncCountySearch();
     if (selectedChart === 'mortality') {
         renderMortality();
     }
@@ -231,6 +242,20 @@ function metricFmt(v) {
             : current.metric === 'mortality'
                 ? dec(v)
                 : integer(v);
+}
+
+// show only counties in the selected state (all counties when scope is US)
+function updateCountyList() {
+    const list = $('countyList');
+    if (!list) return;
+    const shown = current.scope === 'US'
+        ? countyPlaces
+        : countyPlaces.filter(p => p.state === current.scope);
+    list.replaceChildren(...shown.map(p => {
+        const o = document.createElement('option');
+        o.value = p.label;
+        return o;
+    }));
 }
 
 // main stats for user:
@@ -990,6 +1015,8 @@ function setupChartSelection() {
 
 function render() {
     hideTip();
+    updateCountyList();
+    syncCountySearch();
     renderSummary();
     renderMap();
     renderDetails();
@@ -1025,6 +1052,26 @@ Promise.all([
         $('stateDropdown').append(o);
     });
 
+    
+    
+    // county search
+    countyPlaces = D.counties
+        .filter(f => stateIds[String(f.id).slice(0, 2)])
+        .map(f => ({
+            id: String(f.id),
+            state: stateIds[String(f.id).slice(0, 2)],
+            label: `${f.properties.name}, ${stateIds[String(f.id).slice(0, 2)]}`
+        }));
+
+    $('countySearch').addEventListener('change', e => {
+        const text = e.target.value.trim().toLowerCase();
+        const p = countyPlaces.find(x => x.label.toLowerCase() === text);
+        if (!p) return;
+        chooseState(p.state);
+        chooseCounty(p.id);
+    });
+    
+    
     $('yearDropdown').addEventListener('change', e => {
         current.year = +e.target.value;
         render();
