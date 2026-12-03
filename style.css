@@ -187,7 +187,7 @@ main {
 }
 .controls {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) auto;
     align-items: end;
     gap: 13px;
     background: #f8fafc;
@@ -586,4 +586,26 @@ footer {
     .chart-button {
         font-size: 12px;
     }
+}
+
+#countySearch {
+    display: block;
+    width: 100%;
+    margin-top: 5px;
+    font: inherit;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid #bccdd3;
+    border-radius: 6px;
+    padding: 9px 10px;
+    min-height: 40px;
+}
+
+.geo:focus,
+.geo:focus-visible {
+    outline: none !important;
+}
+.geo:focus-visible {
+    stroke: #edaa4e;
+    stroke-width: 2.5;
 }
